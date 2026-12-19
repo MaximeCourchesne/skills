@@ -1,25 +1,19 @@
 %--------------- Personalize your document here ---------------
 
-\author{Student Name} % Enter your name
-\newcommand{\studentID}{Student ID} % enter your student ID
-\newcommand{\supervisorone}{Supervisor 1} % Enter your supervisor's name
-\newcommand{\supervisortwo}{Supervisor 2}% Leave it empty or enter your second supervisor's name
+\author{\rule{6cm}{0.4pt}} % Student writes their name
+\newcommand{\studentID}{\rule{3.4cm}{0.4pt}} % Student writes their ID
+\newcommand{\sourcematerial}{Source Material Name} % e.g. Claude Code Documentation
+\newcommand{\sourceurl}{https://example.com} % URL of the source material
 \newcommand{\department}{DEPARTMENT NAME}
-\newcommand{\exam}{PHD COMPREHENSIVE EXAM PART I}
+\newcommand{\exam}{EXAM NAME}
 
-\title{Title of Document} %Enter the title of your report
-\date{Month Year} % insert a specific date
+\title{Exam Title}
+\date{Month Year}
 
 %--------------------------------------------------------------
 
-% This document was adapted from the
-% TEMPLATE FOR PHYS250 WORKSHEET created by Alastair McLean
-% URL: https://www.overleaf.com/latex/templates/phys250-worksheet-template/xxftvfhmwqdt
-
-% Jefferson Silveira
-% Email: 19jdls1@queensu.ca
-% Last update: 09-Jun-2021
-% If you have any questions or concerns, do not hesitate to contact me.
+% Adapted from the exam template (originally the PHYS250 worksheet
+% template by Alastair McLean, adapted by Jefferson Silveira).
 %--------------------------------------------------------------
 
 \documentclass[a4paper,12pt]{article}
@@ -31,7 +25,6 @@
 \usepackage[utf8]{inputenc}
 \usepackage{bm}
 \usepackage{graphicx}
-\usepackage{subcaption}
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{mathtools}
@@ -39,19 +32,22 @@
 \usepackage{float}
 \usepackage{hyperref}
 \usepackage[capitalise]{cleveref}
-\usepackage{enumitem,kantlipsum}
+\usepackage{enumitem}
 \usepackage{amssymb}
-\usepackage[square,numbers,sort]{natbib}
-\usepackage[ruled,vlined]{algorithm2e}
 \usepackage{listings}
-\usepackage{minted}
-\usemintedstyle{emacs}
+\usepackage{upquote}
 
-\renewcommand{\listingscaption}{Algorithm}
-\renewcommand{\listoflistingscaption}{List of Algorithms}
-
-
-\bibliographystyle{unsrtnat}
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  upquote=true
+}
 
 \hypersetup{
     colorlinks,
@@ -62,16 +58,20 @@
 
 \linespread{1}
 
-\newtheorem{theorem}{Theorem}[section]
-\graphicspath{{figures/}}
+% Exam helpers
+\newcommand{\points}[1]{\hfill\textbf{[#1~marks]}}
+\newcommand{\code}{\lstinline[basicstyle=\ttfamily]}
+\newcommand{\answerspace}[1]{\par\vspace{#1}}
+\newlist{choices}{enumerate}{1}
+\setlist[choices]{label=(\alph*), leftmargin=2.2em, itemsep=2pt, topsep=4pt}
 
 %----------------------------------TITLE PAGE -----------------------------------
+% Do not modify. It takes its text from the details at the top of this file.
 \makeatletter
 \def\maketitle{
   \begin{center}\leavevmode
        \normalfont
-       \includegraphics[width=0.35\columnwidth]{queenslogo.pdf}
-       \vskip 0.5cm
+       \vskip 1cm
        \textsc{\large \department}\\
        \vskip 1.5cm
        \rule{\linewidth}{0.2 mm} \\
@@ -80,29 +80,26 @@
        \vspace{1cm}
 	\rule{\linewidth}{0.2 mm} \\[1.5 cm]
 
-	\begin{minipage}[t]{0.45\textwidth}
+	\begin{minipage}[t]{0.5\textwidth}
 		\begin{flushleft} \large
-			\emph{Author:}\\
-			\@author\\
+			\emph{Student name:}\\[0.6cm]
+			\@author\\[0.6cm]
 			Student ID: \studentID
 		\end{flushleft}
 	\end{minipage}
 	\begin{minipage}[t]{0.45\textwidth}
 	    \begin{flushright} \large
-			\ifdefempty{\supervisortwo}{\emph{Supervisor:\\}}{\emph{Supervisors:\\}}
-			\supervisorone\\
-			\ifdefempty{\supervisortwo}{}{\supervisortwo\\}
+			\emph{Source material:\\}
+			\sourcematerial\\
+			\small\url{\sourceurl}
 		\end{flushright}
 	\end{minipage}
 	\vfill
 	{\Large \@date\par}
    \end{center}
-   %\vfill
-   %\null
    \cleardoublepage
   }
 \makeatother
-
 
 %-------------------------------- ENDTITLE PAGE ----------------------------------
 
@@ -114,34 +111,29 @@
 
 \tableofcontents
 \newpage
-%\listoffigures
-%\newpage
-%\listoftables
-%\newpage
-%\listofalgorithms % List of algorithms in pseudocode format
-%\newpage
-%\listoflistings % List of algorithms in code format
-%\newpage
-
 
 \pagenumbering{arabic}% Arabic page numbers (and reset to 1)
 
-% This is how you can organize your document
-\input{sections/introduction}
-\input{sections/section1}
-\input{sections/examples}
-\input{sections/conclusion}
+%================================================================================
+% INSTRUCTIONS
+% Do not modify. Only replace the <...> placeholders, with one line per section.
+\section*{Instructions}
+\addcontentsline{toc}{section}{Instructions}
 
+\begin{itemize}[itemsep=2pt]
+  \item Total: \textbf{<total> marks}, across <number> questions.
+  \item The exam has <number> sections:
+  \begin{itemize}
+    \item Section A: <number> multiple-choice questions, <marks> marks each (<total> marks).
+    \item Section B: <number> short-answer questions, <marks> marks each (<total> marks).
+    \item Section C: <number> long-answer questions (<total> marks).
+  \end{itemize}
+  \item For multiple-choice questions, circle \textbf{one} answer.
+\end{itemize}
 
-
-
-%If you came here because you want your references in a new page, uncomment the following line
-
-%\clearpage % If you want the references in a separate page
-\bibliography{bibliography}
-
-\clearpage % If you want the appendix in a separate page
-\appendix
-\input{sections/appendix}
+%================================================================================
+% QUESTIONS
+% Add each section here, starting each one with \newpage and \section{...}.
+% Use REUSABLE-PATTERNS.tex for the LaTeX structures.
 
 \end{document}
