@@ -1,0 +1,32 @@
+The template needs a logo, minted, and section files that aren't present, so I'll keep its layout and title page and inline the exam content. pdflatex is installed but not on PATH, so I'll call it by full path.
+
+LaTeX genetor consistency problems? Pin LaTeX compiler?
+
+Check pages visualy?
+
+Types of questions allowed? Short answer, multiple choice, etc
+
+Remove the Instructions page from the template
+
+How does Claude see our argument hints? argument-hint
+
+Cannot ask questions referencing a source outside the exam's context without providing it as an example
+Bad: The documentation’s getting-started example creates a personal skill called
+     summarize-changes. [5 marks]
+     (a) Give the shell command that creates the skill’s directory, and the full path
+     of the file you then write.
+     (b) The skill’s body contains !`git diff HEAD`. Explain what this line does
+     and when it runs relative to Claude reading the skill.
+
+Good:e.g. The documentation’s getting-started example creates a personal skill called
+          summarize-changes. <insert relevant documentations passage>[5 marks]
+          (a) Give the shell command that creates the skill’s directory, and the full path
+          of the file you then write.
+          (b) The skill’s body contains !`git diff HEAD`. Explain what this line does
+          and when it runs relative to Claude reading the skill.
+
+
+Store in downloads, open in browser when done
+```bash
+open /.../downloads/<file-name>
+```
